@@ -5,10 +5,10 @@ Code and data for the article describing an orthotorpic material model for soft 
 In this repository, you will find:
 1. `oct-fib-mat-model/`: FEBio plugin for the octahedral material model
 2. `param-optimization-femu/`: Code and data for the parameter optimization of the material model using FEMU
-3. `data-results/`: Data and result files used in the article
+3. `mitral-valve/`: FEBio input and some result files for the mitral valve case study
 
 # Citation
-If you use the code or data in this repository, please cite the following article: 
+If you use the code or data in this repository, please cite the following article: TBD
 
 # User Guide:
 ## FEBio Plugin Compilation
@@ -30,12 +30,6 @@ To use the material model in FEBio, use the GUI interface to select the material
 ## Parameter Optimization using FEMU
 For parameter optimization using FEMU, run the `optim_transverse_iso.py` script in the `param-optimization-femu/` directory. This script will perform the optimization and save the results in the `optimized_param_transverse_iso.log` file. The code for the isotropic material model optimization is provided in the `optim_isotropic.py` script, which can be run similarly.
 
-The dependencies for this code are listed in the `requirements.txt` file. You can install them using pip:
-
-```pip install -r requirements.txt
-```
+The dependencies for this code are listed in the `pyproject.toml` file. You can install them using. UV or similar virtual environment manager is recommended.
 
 The optimization will be performed using the provided data, which is digitized & smoothed version of Fig 9a from Sadeghinia, M.J., Skallerud, B., Holzapfel, G.A., Prot, V., 2022. Biomechanics of mitral valve leaflets: Second harmonic generation microscopy, biaxial mechanical tests and tissue modeling. Acta Biomaterialia 141, 244–254. https://doi.org/10.1016/j.actbio.2022.01.003. Correspondingly, the FEA side runs equi-biaxial tests implemented in the `feb` file in the directory. If you use this code in your project, please make sure to update the optimization routine and the FEA side to match the data/experiment you are using for optimization.
-
-
-##

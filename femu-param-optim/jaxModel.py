@@ -63,6 +63,3 @@ def CauchyStress(C: Array, a: float, b: float, c: float,
     PK2_stress = PK2(C, a, b, c, Ef, Ec, nc, nf, En, nu)
     J = jnp.linalg.det(C)**0.5
     return (PK2_stress @ C) / J
-
-
-# print(CauchyStress(jnp.eye(3), 1, 1, 1, 1, 1, 2, 2, 1, 0.3))
