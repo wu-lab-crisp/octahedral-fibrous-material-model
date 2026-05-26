@@ -1,0 +1,20 @@
+[project]
+name = "octahedral-fibrous-material-model"
+version = "0.1.0"
+description = "octahedral fibrous material model paper related data and code"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "jax>=0.10.1",
+    "matplotlib>=3.10.9",
+    "meshio>=5.3.5",
+    "numpy>=2.4.6",
+    "optax>=0.2.8",
+    "pandas>=3.0.3",
+    "pyvista>=0.48.4",
+    "rich>=15.0.0",
+    "scienceplots>=2.2.1",
+    "scipy>=1.17.1",
+    "tensorboardx>=2.6.5",
+    "trimesh>=4.12.2",
+]
