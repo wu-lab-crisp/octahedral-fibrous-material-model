@@ -14,7 +14,7 @@ from jaxModel import CauchyStress
 # %% Load and pre-process the experimental data
 # logger setup
 logging.basicConfig(
-    filename="optimization_hybrid_trans_iso.log",
+    filename="optimization_femu_trans_iso.log",
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
 )
 
@@ -135,7 +135,7 @@ def plotter(params: jnp.ndarray, iter_info: str, loss_val: int):
 
     p_dict["R2_circ"] = float(r2_circ)
     p_dict["R2_rad"] = float(r2_rad)
-    with open("optimized_params_hybrid_trans_iso.json", "w") as f:
+    with open("optimized_params_femu_trans_iso.json", "w") as f:
         json.dump(p_dict, f, indent=4)
 
     plt.clf()
@@ -154,7 +154,7 @@ def plotter(params: jnp.ndarray, iter_info: str, loss_val: int):
     plt.legend()
     plt.ylim(0, max(max_sc, max_sr) * 1.1)
     # plt.show()
-    plt.savefig("optimization_result_hybrid_trans_iso.png")
+    plt.savefig("optimization_result_femu_trans_iso.png")
 
 
 loss_value = 1e9

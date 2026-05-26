@@ -28,7 +28,7 @@ NOTE: You may need to adjust the `CMakeLists.txt` file to specify the correct pa
 To use the material model in FEBio, use the GUI interface to select the material model from the list of available materials after importing the plugin. It should appear as `Octahedral Fibrous Material Model`. You can also specify the material model/parameters in the material section of the FEBio input file following the example code in `data-results`. 
 
 ## Parameter Optimization using FEMU
-For parameter optimization using FEMU, run the `optim_transverse_iso.py` script in the `param-optimization-femu/` directory. This script will perform the optimization and save the results in the `optimized_param_transverse_iso.log` file. The code for the isotropic material model optimization is provided in the `optim_isotropic.py` script, which can be run similarly.
+For parameter optimization using FEMU, run the `biax_femu_optimizer_trans_iso.py` script in the `param-optimization-femu/` directory. This script will perform the optimization and save the results in the `optimized_param_transverse_iso.log` file. The code for the isotropic material model optimization is provided in the `optim_isotropic.py` script, which can be run similarly.
 
 The dependencies for this code are listed in the `pyproject.toml` file. You can install them using. UV or similar virtual environment manager is recommended.
 
