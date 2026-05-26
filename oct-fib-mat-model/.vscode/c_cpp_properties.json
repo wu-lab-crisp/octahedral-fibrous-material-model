@@ -1,0 +1,25 @@
+{
+    "configurations": [
+        {
+            "name": "Mac",
+            "includePath": [
+                "${workspaceFolder}/**",
+                // "${workspaceFolder}/sdk/**",
+                "/opt/homebrew/include",
+                "/opt/homebrew/opt/eigen@3/include/eigen3",
+                "/opt/homebrew/include/autodiff",
+                "/Applications/FEBioStudio/sdk/include"
+            ],
+            "defines": [],
+            "macFrameworkPath": [
+                "/System/Library/Frameworks",
+                "/Library/Frameworks"
+            ],
+            "compilerPath": "/usr/bin/clang++",
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "clang-x64"
+        }
+    ],
+    "version": 4
+}
