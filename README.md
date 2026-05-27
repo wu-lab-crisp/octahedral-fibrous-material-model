@@ -1,5 +1,6 @@
 # Octahedral Material Model for Soft Fibrous/Tissue Material
-Code and data for the article describing an orthotorpic material model for soft tissue material
+Code and data for the article [N. Parvez, P.K. Purohit, & W. Wu. A Microstructurally-Informed Constitutive Model for Heart Valve Mechanics and
+Function].
 
 # Organization of the code
 In this repository, you will find:
