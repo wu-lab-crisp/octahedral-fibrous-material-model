@@ -9,3 +9,15 @@ This repository accompanies *An Octahedral Fibrous Constitutive Model for Heart 
 | [simulations/mitral_valve](simulations/mitral_valve/README.md) | Four mitral valve cases and their mesh and material-axis files |
 
 Load the [material plugin](plugin/README.md) into FEBio before running the [calibration driver](calibration/calibration_driver.py) or valve models. You can run the valve cases directly with their supplied material parameters.
+
+If you use this code for academic research, you are encouraged to cite the following paper at https://arxiv.org/abs/2606.04234:
+
+@misc{parvez2026octahedralfibrousconstitutivemodel,
+      title={An Octahedral Fibrous Constitutive Model for Heart Valve Mechanics and Function}, 
+      author={Nishan Parvez and Prashant K. Purohit and Wensi Wu},
+      year={2026},
+      eprint={2606.04234},
+      archivePrefix={arXiv},
+      primaryClass={q-bio.TO},
+      url={https://arxiv.org/abs/2606.04234}, 
+}
