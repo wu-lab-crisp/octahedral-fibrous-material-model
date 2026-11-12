@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<febio_spec version="4.0">
+	<Module type="solid">
+		<units>mm-kg-s</units>
+	</Module>
+	<Control>
+		<analysis>STATIC</analysis>
+		<time_steps>10</time_steps>
+		<step_size>0.1</step_size>
+		<plot_zero_state>0</plot_zero_state>
+		<plot_range>0,-1</plot_range>
+		<plot_level>PLOT_MUST_POINTS</plot_level>
+		<output_level>OUTPUT_MUST_POINTS</output_level>
+		<plot_stride>1</plot_stride>
+		<output_stride>1</output_stride>
+		<adaptor_re_solve>1</adaptor_re_solve>
+		<time_stepper type="default">
+			<max_retries>5</max_retries>
+			<opt_iter>11</opt_iter>
+			<dtmin>0</dtmin>
+			<dtmax lc="3">0.1</dtmax>
+			<aggressiveness>0</aggressiveness>
+			<cutback>0.5</cutback>
+			<dtforce>0</dtforce>
+		</time_stepper>
+		<solver type="solid">
+			<symmetric_stiffness>preferred</symmetric_stiffness>
+			<equation_scheme>staggered</equation_scheme>
+			<equation_order>default</equation_order>
+			<optimize_bw>0</optimize_bw>
+			<lstol>0.9</lstol>
+			<lsmin>0.01</lsmin>
+			<lsiter>5</lsiter>
+			<ls_check_jacobians>0</ls_check_jacobians>
+			<max_refs>15</max_refs>
+			<check_zero_diagonal>0</check_zero_diagonal>
+			<zero_diagonal_tol>0</zero_diagonal_tol>
+			<force_partition>0</force_partition>
+			<reform_each_time_step>1</reform_each_time_step>
+			<reform_augment>0</reform_augment>
+			<diverge_reform>1</diverge_reform>
+			<min_residual>1e-20</min_residual>
+			<max_residual>0</max_residual>
+			<dtol>0.001</dtol>
+			<etol>0.01</etol>
+			<rtol>0</rtol>
+			<rhoi>-2</rhoi>
+			<alpha>1</alpha>
+			<beta>0.25</beta>
+			<gamma>0.5</gamma>
+			<logSolve>0</logSolve>
+			<arc_length>0</arc_length>
+			<arc_length_scale>0</arc_length_scale>
+			<qn_method type="BFGS">
+				<max_ups>10</max_ups>
+				<max_buffer_size>0</max_buffer_size>
+				<cycle_buffer>1</cycle_buffer>
+				<cmax>100000</cmax>
+			</qn_method>
+		</solver>
+	</Control>
+	<Globals>
+		<Constants>
+			<T>0</T>
+			<P>0</P>
+			<R>0.00831446</R>
+			<Fc>0.0964853</Fc>
+		</Constants>
+	</Globals>
+	<Material>
+		<material id="1" name="Material1" type="OctahedralOrthotropicPreStretch">
+			<density>1e-06</density>
+			<alpha_1>0.1</alpha_1>
+			<alpha_2>0.1</alpha_2>
+			<lam0_axial>1.0</lam0_axial>
+			<lam0_diag>1.0</lam0_diag>
+			<phi_f>0.1</phi_f>
+			<Ea>10</Ea>
+			<Ed>10</Ed>
+			<ma>2</ma>
+			<md>2</md>
+			<En>1</En>
+			<nu>0.3</nu>
+			<mat_axis type="angles">
+				<theta>0</theta>
+				<phi>90</phi>
+			</mat_axis>
+		</material>
+	</Material>
+	<Mesh>
+		<Nodes name="Object1">
+			<node id="1">-3.75,-3.75,0</node>
+			<node id="2">3.75,-3.75,0</node>
+			<node id="3">3.75,3.75,0</node>
+			<node id="4">-3.75,3.75,0</node>
+			<node id="5">-3.75,-3.75,0.8</node>
+			<node id="6">3.75,-3.75,0.8</node>
+			<node id="7">3.75,3.75,0.8</node>
+			<node id="8">-3.75,3.75,0.8</node>
+		</Nodes>
+		<Elements type="hex8" name="Part1">
+			<elem id="1">1,2,3,4,5,6,7,8</elem>
+		</Elements>
+		<Surface name="ZeroDisplacement1">
+			<quad4 id="1">4,1,5,8</quad4>
+		</Surface>
+		<Surface name="ZeroDisplacement2">
+			<quad4 id="1">4,3,2,1</quad4>
+		</Surface>
+		<Surface name="ZeroDisplacement3">
+			<quad4 id="1">1,2,6,5</quad4>
+		</Surface>
+		<Surface name="PrescribedDisplacement4">
+			<quad4 id="1">2,3,7,6</quad4>
+		</Surface>
+		<Surface name="PrescribedDisplacement5">
+			<quad4 id="1">3,4,8,7</quad4>
+		</Surface>
+	</Mesh>
+	<MeshDomains>
+		<SolidDomain name="Part1" mat="Material1"/>
+	</MeshDomains>
+	<Boundary>
+		<bc name="ZeroDisplacement1" node_set="@surface:ZeroDisplacement1" type="zero displacement">
+			<x_dof>1</x_dof>
+			<y_dof>0</y_dof>
+			<z_dof>0</z_dof>
+		</bc>
+		<bc name="ZeroDisplacement2" node_set="@surface:ZeroDisplacement2" type="zero displacement">
+			<x_dof>0</x_dof>
+			<y_dof>0</y_dof>
+			<z_dof>1</z_dof>
+		</bc>
+		<bc name="ZeroDisplacement3" node_set="@surface:ZeroDisplacement3" type="zero displacement">
+			<x_dof>0</x_dof>
+			<y_dof>1</y_dof>
+			<z_dof>0</z_dof>
+		</bc>
+		<bc name="DispX" node_set="@surface:PrescribedDisplacement4" type="prescribed displacement">
+			<dof>x</dof>
+			<value lc="1">2</value>
+			<relative>0</relative>
+		</bc>
+		<bc name="DispY" node_set="@surface:PrescribedDisplacement5" type="prescribed displacement">
+			<dof>y</dof>
+			<value lc="2">0</value>
+			<relative>0</relative>
+		</bc>
+	</Boundary>
+	<LoadData>
+		<load_controller id="1" name="LC1" type="loadcurve">
+			<interpolate>LINEAR</interpolate>
+			<extend>CONSTANT</extend>
+			<points>
+				<pt>0.0000,0.0000</pt>
+				<pt>0.0154,0.0118</pt>
+				<pt>0.0308,0.0277</pt>
+				<pt>0.0462,0.0450</pt>
+				<pt>0.0615,0.0635</pt>
+				<pt>0.0769,0.0827</pt>
+				<pt>0.0923,0.1025</pt>
+				<pt>0.1077,0.1213</pt>
+				<pt>0.1231,0.1402</pt>
+				<pt>0.1385,0.1590</pt>
+				<pt>0.1538,0.1778</pt>
+				<pt>0.1692,0.1967</pt>
+				<pt>0.1846,0.2155</pt>
+				<pt>0.2000,0.2344</pt>
+				<pt>0.2154,0.2532</pt>
+				<pt>0.2308,0.2721</pt>
+				<pt>0.2462,0.2909</pt>
+				<pt>0.2615,0.3098</pt>
+				<pt>0.2769,0.3286</pt>
+				<pt>0.2923,0.3474</pt>
+				<pt>0.3077,0.3663</pt>
+				<pt>0.3231,0.3851</pt>
+				<pt>0.3385,0.4040</pt>
+				<pt>0.3538,0.4228</pt>
+				<pt>0.3692,0.4417</pt>
+				<pt>0.3846,0.4605</pt>
+				<pt>0.4000,0.4792</pt>
+				<pt>0.4154,0.4984</pt>
+				<pt>0.4308,0.5171</pt>
+				<pt>0.4462,0.5359</pt>
+				<pt>0.4615,0.5547</pt>
+				<pt>0.4769,0.5735</pt>
+				<pt>0.4923,0.5923</pt>
+				<pt>0.5077,0.6112</pt>
+				<pt>0.5231,0.6300</pt>
+				<pt>0.5385,0.6488</pt>
+				<pt>0.5538,0.6677</pt>
+				<pt>0.5692,0.6868</pt>
+				<pt>0.5846,0.7055</pt>
+				<pt>0.6000,0.7244</pt>
+				<pt>0.6154,0.7432</pt>
+				<pt>0.6308,0.7621</pt>
+				<pt>0.6462,0.7810</pt>
+				<pt>0.6615,0.8000</pt>
+				<pt>0.6769,0.8190</pt>
+				<pt>0.6923,0.8382</pt>
+				<pt>0.7077,0.8577</pt>
+				<pt>0.7231,0.8768</pt>
+				<pt>0.7385,0.8948</pt>
+				<pt>0.7538,0.9119</pt>
+				<pt>0.7692,0.9262</pt>
+				<pt>0.7846,0.9383</pt>
+				<pt>0.8000,0.9476</pt>
+				<pt>0.8154,0.9542</pt>
+				<pt>0.8308,0.9587</pt>
+				<pt>0.8462,0.9623</pt>
+				<pt>0.8615,0.9659</pt>
+				<pt>0.8769,0.9696</pt>
+				<pt>0.8923,0.9737</pt>
+				<pt>0.9077,0.9787</pt>
+				<pt>0.9231,0.9829</pt>
+				<pt>0.9385,0.9875</pt>
+				<pt>0.9538,0.9916</pt>
+				<pt>0.9692,0.9950</pt>
+				<pt>0.9846,0.9975</pt>
+				<pt>1.0000,1.0000</pt>
+			</points>
+		</load_controller>
+		<load_controller id="2" name="LC2" type="loadcurve">
+			<interpolate>LINEAR</interpolate>
+			<extend>CONSTANT</extend>
+			<points>
+				<pt>0,0</pt>
+				<pt>1,1</pt>
+			</points>
+		</load_controller>
+		<load_controller id="3" name="must_pts" type="loadcurve">
+			<interpolate>LINEAR</interpolate>
+			<extend>CONSTANT</extend>
+			<points>
+				<pt>0,0.01</pt>
+				<pt>0.01,0.01</pt>
+				<pt>0.02,0.01</pt>
+				<pt>0.03,0.01</pt>
+				<pt>0.04,0.01</pt>
+				<pt>0.05,0.01</pt>
+				<pt>0.06,0.01</pt>
+				<pt>0.07,0.01</pt>
+				<pt>0.08,0.01</pt>
+				<pt>0.09,0.01</pt>
+				<pt>0.1,0.01</pt>
+				<pt>0.11,0.01</pt>
+				<pt>0.12,0.01</pt>
+				<pt>0.13,0.01</pt>
+				<pt>0.14,0.01</pt>
+				<pt>0.15,0.01</pt>
+				<pt>0.16,0.01</pt>
+				<pt>0.17,0.01</pt>
+				<pt>0.18,0.01</pt>
+				<pt>0.19,0.01</pt>
+				<pt>0.2,0.01</pt>
+				<pt>0.21,0.01</pt>
+				<pt>0.22,0.01</pt>
+				<pt>0.23,0.01</pt>
+				<pt>0.24,0.01</pt>
+				<pt>0.25,0.01</pt>
+				<pt>0.26,0.01</pt>
+				<pt>0.27,0.01</pt>
+				<pt>0.28,0.01</pt>
+				<pt>0.29,0.01</pt>
+				<pt>0.3,0.01</pt>
+				<pt>0.31,0.01</pt>
+				<pt>0.32,0.01</pt>
+				<pt>0.33,0.01</pt>
+				<pt>0.34,0.01</pt>
+				<pt>0.35,0.01</pt>
+				<pt>0.36,0.01</pt>
+				<pt>0.37,0.01</pt>
+				<pt>0.38,0.01</pt>
+				<pt>0.39,0.01</pt>
+				<pt>0.4,0.01</pt>
+				<pt>0.41,0.01</pt>
+				<pt>0.42,0.01</pt>
+				<pt>0.43,0.01</pt>
+				<pt>0.44,0.01</pt>
+				<pt>0.45,0.01</pt>
+				<pt>0.46,0.01</pt>
+				<pt>0.47,0.01</pt>
+				<pt>0.48,0.01</pt>
+				<pt>0.49,0.01</pt>
+				<pt>0.5,0.01</pt>
+				<pt>0.51,0.01</pt>
+				<pt>0.52,0.01</pt>
+				<pt>0.53,0.01</pt>
+				<pt>0.54,0.01</pt>
+				<pt>0.55,0.01</pt>
+				<pt>0.56,0.01</pt>
+				<pt>0.57,0.01</pt>
+				<pt>0.58,0.01</pt>
+				<pt>0.59,0.01</pt>
+				<pt>0.6,0.01</pt>
+				<pt>0.61,0.01</pt>
+				<pt>0.62,0.01</pt>
+				<pt>0.63,0.01</pt>
+				<pt>0.64,0.01</pt>
+				<pt>0.65,0.01</pt>
+				<pt>0.66,0.01</pt>
+				<pt>0.67,0.01</pt>
+				<pt>0.68,0.01</pt>
+				<pt>0.69,0.01</pt>
+				<pt>0.7,0.01</pt>
+				<pt>0.71,0.01</pt>
+				<pt>0.72,0.01</pt>
+				<pt>0.73,0.01</pt>
+				<pt>0.74,0.01</pt>
+				<pt>0.75,0.01</pt>
+				<pt>0.76,0.01</pt>
+				<pt>0.77,0.01</pt>
+				<pt>0.78,0.01</pt>
+				<pt>0.79,0.01</pt>
+				<pt>0.8,0.01</pt>
+				<pt>0.81,0.01</pt>
+				<pt>0.82,0.01</pt>
+				<pt>0.83,0.01</pt>
+				<pt>0.84,0.01</pt>
+				<pt>0.85,0.01</pt>
+				<pt>0.86,0.01</pt>
+				<pt>0.87,0.01</pt>
+				<pt>0.88,0.01</pt>
+				<pt>0.89,0.01</pt>
+				<pt>0.9,0.01</pt>
+				<pt>0.91,0.01</pt>
+				<pt>0.92,0.01</pt>
+				<pt>0.93,0.01</pt>
+				<pt>0.94,0.01</pt>
+				<pt>0.95,0.01</pt>
+				<pt>0.96,0.01</pt>
+				<pt>0.97,0.01</pt>
+				<pt>0.98,0.01</pt>
+				<pt>0.99,0.01</pt>
+				<pt>1,0.01</pt>
+			</points>
+		</load_controller>
+	</LoadData>
+	<Output>
+		<plotfile type="febio">
+			<var type="displacement"/>
+			<var type="stress"/>
+			<var type="relative volume"/>
+		</plotfile>
+		<logfile>
+			<element_data data="Fxx;Fyy;Fzz;Pxx;Pyy;Pzz" file="biaxBaseDC_uax_cx_elem_data.csv"/>
+			<node_data data="ux;uy;uz" file="biaxBaseDC_uax_cx_node_data.csv"/>
+		</logfile>
+	</Output>
+</febio_spec>

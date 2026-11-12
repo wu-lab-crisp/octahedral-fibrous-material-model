@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<febio_spec version="4.0">
+	<Module type="solid">
+		<units>mm-kg-s</units>
+	</Module>
+	<Control>
+		<analysis>DYNAMIC</analysis>
+		<time_steps>1</time_steps>
+		<step_size>0.01</step_size>
+		<plot_zero_state>0</plot_zero_state>
+		<plot_range>0,-1</plot_range>
+		<plot_level>PLOT_MUST_POINTS</plot_level>
+		<output_level>OUTPUT_MUST_POINTS</output_level>
+		<plot_stride>1</plot_stride>
+		<output_stride>1</output_stride>
+		<adaptor_re_solve>1</adaptor_re_solve>
+		<time_stepper type="default">
+			<max_retries>5</max_retries>
+			<opt_iter>11</opt_iter>
+			<dtmin>1e-06</dtmin>
+			<dtmax lc="2">0.0001</dtmax>
+			<aggressiveness>0</aggressiveness>
+			<cutback>0.5</cutback>
+			<dtforce>0</dtforce>
+		</time_stepper>
+		<solver type="solid">
+			<symmetric_stiffness>preferred</symmetric_stiffness>
+			<equation_scheme>staggered</equation_scheme>
+			<equation_order>default</equation_order>
+			<optimize_bw>0</optimize_bw>
+			<lstol>0.9</lstol>
+			<lsmin>0.01</lsmin>
+			<lsiter>5</lsiter>
+			<ls_check_jacobians>1</ls_check_jacobians>
+			<max_refs>15</max_refs>
+			<check_zero_diagonal>0</check_zero_diagonal>
+			<zero_diagonal_tol>0</zero_diagonal_tol>
+			<force_partition>0</force_partition>
+			<reform_each_time_step>1</reform_each_time_step>
+			<reform_augment>0</reform_augment>
+			<diverge_reform>1</diverge_reform>
+			<min_residual>1e-20</min_residual>
+			<max_residual>0</max_residual>
+			<dtol>0.001</dtol>
+			<etol>0.01</etol>
+			<rtol>0</rtol>
+			<rhoi>-2</rhoi>
+			<alpha>1</alpha>
+			<beta>0.25</beta>
+			<gamma>0.5</gamma>
+			<logSolve>0</logSolve>
+			<arc_length>0</arc_length>
+			<arc_length_scale>0</arc_length_scale>
+			<qn_method type="BFGS">
+				<max_ups>10</max_ups>
+				<max_buffer_size>0</max_buffer_size>
+				<cycle_buffer>1</cycle_buffer>
+				<cmax>100000</cmax>
+			</qn_method>
+		</solver>
+	</Control>
+	<Globals>
+		<Constants>
+			<T>0</T>
+			<P>0</P>
+			<R>0.00831446</R>
+			<Fc>0.0964853</Fc>
+		</Constants>
+	</Globals>
+	<Material>
+		<material id="1" name="CrossLatt" type="OctahedralOrthotropicPreStretch">
+			<density>1e-06</density>
+			<alpha_1>0.38</alpha_1>
+			<alpha_2>0.92</alpha_2>
+			<lam0_axial>1.3</lam0_axial>
+			<lam0_diag>1.3</lam0_diag>
+			<phi_f>0.1</phi_f>
+			<Ea>18.78</Ea>
+			<Ed>23.90</Ed>
+			<ma>7.68</ma>
+			<md>14.97</md>
+			<En>20.88</En>
+			<nu>0.47</nu>
+			<mat_axis type="angles">
+				<theta>0</theta>
+				<phi>90</phi>
+			</mat_axis>
+		</material>
+		<material id="2" name="Ogden" type="Ogden unconstrained">
+			<density>1e-06</density>
+			<cp>1000</cp>
+			<c1>10</c1>
+			<c2>0</c2>
+			<c3>0</c3>
+			<c4>0</c4>
+			<c5>0</c5>
+			<c6>0</c6>
+			<m1>8</m1>
+			<m2>1</m2>
+			<m3>1</m3>
+			<m4>1</m4>
+			<m5>1</m5>
+			<m6>1</m6>
+		</material>
+	</Material>
+	<Mesh from="valve_mesh.xml"/>
+	<MeshDomains>
+		<ShellDomain name="Part1" mat="CrossLatt">
+			<shell_thickness>0.394</shell_thickness>
+		</ShellDomain>
+		<BeamDomain name="pm" mat="Ogden" type="elastic-truss">
+			<cross_sectional_area>1.0</cross_sectional_area>
+			<v>0.5</v>
+		</BeamDomain>
+	</MeshDomains>
+	<MeshData from="valve_mat_axes.xml"/>
+	<Boundary>
+		<bc name="ZeroDisplacement1" node_set="ZeroDisplacement1" type="zero displacement">
+			<x_dof>1</x_dof>
+			<y_dof>1</y_dof>
+			<z_dof>1</z_dof>
+		</bc>
+		<bc name="NormalDisplacement2" surface="NormalDisplacement2" type="normal displacement">
+			<scale lc="1">0.1</scale>
+			<surface_hint>0</surface_hint>
+			<relative>0</relative>
+		</bc>
+	</Boundary>
+	<Loads>
+		<surface_load name="Pressure1" surface="Pressure1" type="pressure">
+			<pressure lc="1">-10</pressure>
+			<symmetric_stiffness>1</symmetric_stiffness>
+			<linear>0</linear>
+			<shell_bottom>0</shell_bottom>
+		</surface_load>
+		<body_load elem_set="Part1" type="mass damping">
+			<C>5000</C>
+		</body_load>
+	</Loads>
+	<Contact>
+		<contact name="ContactPotential1" surface_pair="ContactPotential1" type="contact potential">
+			<kc>1</kc>
+			<p>4</p>
+			<R_in>0.2</R_in>
+			<R_out>0.5</R_out>
+			<R0_min>0</R0_min>
+			<w_tol>0.5</w_tol>
+			<check_intersections>0</check_intersections>
+			<integration_rule>default</integration_rule>
+			<exclude_neighbors>1</exclude_neighbors>
+		</contact>
+	</Contact>
+	<LoadData>
+		<load_controller id="1" name="LC1" type="loadcurve">
+			<interpolate>SMOOTH STEP</interpolate>
+			<extend>CONSTANT</extend>
+			<points>
+				<pt>0,0</pt>
+				<pt>0.01,1</pt>
+			</points>
+		</load_controller>
+		<load_controller id="2" name="MP" type="loadcurve">
+			<interpolate>LINEAR</interpolate>
+			<extend>CONSTANT</extend>
+			<points>
+				<pt>0,0.0001</pt>
+				<pt>0.0005,0.0001</pt>
+				<pt>0.001,0.0001</pt>
+				<pt>0.0015,0.0001</pt>
+				<pt>0.002,0.0001</pt>
+				<pt>0.0025,0.0001</pt>
+				<pt>0.003,0.0001</pt>
+				<pt>0.0035,0.0001</pt>
+				<pt>0.004,0.0001</pt>
+				<pt>0.0045,0.0001</pt>
+				<pt>0.005,0.0001</pt>
+				<pt>0.0055,0.0001</pt>
+				<pt>0.006,0.0001</pt>
+				<pt>0.0065,0.0001</pt>
+				<pt>0.007,0.0001</pt>
+				<pt>0.0075,0.0001</pt>
+				<pt>0.008,0.0001</pt>
+				<pt>0.0085,0.0001</pt>
+				<pt>0.009,0.0001</pt>
+				<pt>0.0095,0.0001</pt>
+				<pt>0.01,0.0001</pt>
+			</points>
+		</load_controller>
+	</LoadData>
+	<Output>
+		<plotfile type="febio">
+			<var type="displacement"/>
+			<var type="stress"/>
+			<var type="relative volume"/>
+			<var type="contact pressure"/>
+			<var type="contact gap"/>
+			<var type="element strain energy"/>
+			<var type="element kinetic energy"/>
+			<var type="shell strain"/>
+			<var type="material axes"/>
+			<var type="deformation gradient"/>
+			<var type="current material axes"/>
+		</plotfile>
+		<logfile>
+			<element_data data="Fxx;Fyy;Fzz;Fxy;Fxz;Fyz;sx;sxy;sxz;sy;syz;sz;Pxx;Pyy;Pzz" file="mitral_prestretch_ogden_softer_elem_data.csv"/>
+			<node_data data="ux;uy;uz" file="mitral_prestretch_ogden_softer_nodal_data.csv"/>
+		</logfile>
+	</Output>
+</febio_spec>
