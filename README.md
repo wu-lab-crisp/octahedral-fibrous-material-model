@@ -1,6 +1,6 @@
 # Octahedral Fibrous Constitutive Model
 
-This repository accompanies *An Octahedral Fibrous Constitutive Model for Heart Valve Mechanics and Function*. It contains the FEBio implementation of the octahedral material model, the finite element model updating (FEMU) calibration workflow, and the mitral valve simulation inputs.
+This repository accompanies [An Octahedral Fibrous Constitutive Model for Heart Valve Mechanics and Function](https://arxiv.org/pdf/2606.04234). It contains the FEBio implementation of the octahedral material model, the finite element model updating (FEMU) calibration workflow, and the mitral valve simulation inputs.
 
 | Directory | Contents |
 | --- | --- |
@@ -10,8 +10,11 @@ This repository accompanies *An Octahedral Fibrous Constitutive Model for Heart 
 
 Load the [material plugin](plugin/README.md) into FEBio before running the [calibration driver](calibration/calibration_driver.py) or valve models. You can run the valve cases directly with their supplied material parameters.
 
-If you use this code for academic research, you are encouraged to cite the following paper at https://arxiv.org/abs/2606.04234:
+## Cite this work
 
+If you use this data or code for academic research, please cite the associated paper. Page and DOI details will be added when available.
+
+```
 @misc{parvez2026octahedralfibrousconstitutivemodel,
       title={An Octahedral Fibrous Constitutive Model for Heart Valve Mechanics and Function}, 
       author={Nishan Parvez and Prashant K. Purohit and Wensi Wu},
@@ -21,3 +24,4 @@ If you use this code for academic research, you are encouraged to cite the follo
       primaryClass={q-bio.TO},
       url={https://arxiv.org/abs/2606.04234}, 
 }
+```
