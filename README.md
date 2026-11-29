@@ -15,13 +15,11 @@ Load the [material plugin](plugin/README.md) into FEBio before running the [cali
 If you use this data or code for academic research, please cite the associated paper. Page and DOI details will be added when available.
 
 ```
-@misc{parvez2026octahedralfibrousconstitutivemodel,
-      title={An Octahedral Fibrous Constitutive Model for Heart Valve Mechanics and Function}, 
-      author={Nishan Parvez and Prashant K. Purohit and Wensi Wu},
-      year={2026},
-      eprint={2606.04234},
-      archivePrefix={arXiv},
-      primaryClass={q-bio.TO},
-      url={https://doi.org/10.1016/j.jmbbm.2026.107732}, 
+@article{parvez2026octahedralfibrousconstitutivemodel,
+ author = {Nishan Parvez and Prashant K. Purohit and Wensi Wu},
+  title = {An Octahedral Fibrous Constitutive Model for Heart Valve Mechanics and Function}, 
+journal = {Journal of the Mechanical Behavior of Biomedical Materials},
+   year = {2026},
+    doi = {https://doi.org/10.1016/j.jmbbm.2026.107732}
 }
 ```
